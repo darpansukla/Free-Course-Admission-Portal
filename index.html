@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Free Computer Course Admission Portal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+            background-color: #f5f5f7;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .apple-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(229, 229, 234, 0.8);
+            box-shadow: 0 10px 30px 0 rgba(0, 0, 0, 0.03);
+        }
+        .apple-header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(229, 229, 234, 0.6);
+        }
+        input, select, textarea {
+            text-transform: uppercase;
+        }
+        input[type="email"] {
+            text-transform: none;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in { animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    </style>
+</head>
+<body class="text-slate-900 min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
+
+    <!-- APP CONTAINER -->
+    <div class="max-w-md w-full mx-auto p-4 sm:p-5 flex-grow flex flex-col justify-between space-y-4">
+
+        <!-- HEADER -->
+        <header class="apple-header rounded-3xl p-3.5 shadow-sm flex items-center justify-between">
+            <div class="flex items-center space-x-2.5">
+                <div class="w-9 h-9 bg-slate-100 text-slate-800 rounded-2xl flex items-center justify-center text-xs border border-slate-200 shadow-inner">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <h1 class="text-xs font-black tracking-tight text-slate-900 uppercase">Course Admission</h1>
+                    <p id="stepIndicator" class="text-[9px] text-indigo-600 font-bold">Step 1: Choose Course</p>
+                </div>
+            </div>
+            <div class="bg-indigo-50 text-indigo-700 border border-indigo-100 px-2.5 py-1 rounded-full text-[9px] font-bold flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span> Live
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="flex-grow space-y-4 flex flex-col justify-center">
+            
+            <!-- ================= VIEW 1: CHOOSE COURSE SCREEN ================= -->
+            <div id="courseSelectView" class="apple-card rounded-3xl p-6 space-y-5 animate-fade-in my-auto">
+                <div class="text-center space-y-2">
+                    <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center mx-auto text-lg">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <h2 class="text-sm font-black text-slate-900 uppercase">Select Your Program</h2>
+                    <p class="text-[10px] text-slate-400">Choose the course you want to enroll in.</p>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-[10px] font-bold text-slate-500 uppercase">Available Courses *</label>
+                    <select id="selectedCourse" class="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900">
+                        <option value="FREE COMPUTER COURSE" selected>FREE COMPUTER COURSE</option>
+                    </select>
+                </div>
+
+                <button type="button" onclick="proceedToForm()" class="w-full bg-slate-900 hover:bg-black text-white font-black py-3.5 rounded-2xl text-xs uppercase tracking-wider shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-arrow-right"></i> Proceed to Application
+                </button>
+            </div>
+
+            <!-- ================= VIEW 2: REGISTRATION FORM ================= -->
+            <form id="admissionForm" onsubmit="goToVerification(event)" class="hidden space-y-4 animate-fade-in">
+                
+                <!-- Personal Info Card -->
+                <div class="apple-card rounded-3xl p-4 space-y-3">
+                    <h2 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-user text-indigo-600"></i> Personal Details
+                    </h2>
+
+                    <!-- Full Name Breakdown -->
+                    <div class="grid grid-cols-3 gap-2">
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">First Name *</label>
+                            <input type="text" id="firstName" required oninput="autoCaps(this)" placeholder="FIRST" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Middle Name</label>
+                            <input type="text" id="middleName" oninput="autoCaps(this)" placeholder="MIDDLE" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Last Name *</label>
+                            <input type="text" id="lastName" required oninput="autoCaps(this)" placeholder="LAST" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Gender *</label>
+                            <select id="gender" required class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-800">
+                                <option value="">SELECT</option>
+                                <option value="MALE">MALE</option>
+                                <option value="FEMALE">FEMALE</option>
+                                <option value="OTHER">OTHER</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Marital Status *</label>
+                            <select id="maritalStatus" required class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-800">
+                                <option value="">SELECT</option>
+                                <option value="SINGLE">SINGLE</option>
+                                <option value="MARRIED">MARRIED</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Father's Name *</label>
+                        <input type="text" id="fatherName" required oninput="autoCaps(this)" placeholder="ENTER FATHER'S NAME" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-800">
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Mother's Name *</label>
+                        <input type="text" id="motherName" required oninput="autoCaps(this)" placeholder="ENTER MOTHER'S NAME" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-800">
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Date of Birth (DD / MM / YYYY) *</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <select id="dobDay" required onchange="calculateAge()" class="px-2 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-800">
+                                <option value="">DAY</option>
+                            </select>
+                            <select id="dobMonth" required onchange="calculateAge()" class="px-2 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-800">
+                                <option value="">MONTH</option>
+                                <option value="1">JAN</option><option value="2">FEB</option><option value="3">MAR</option><option value="4">APR</option>
+                                <option value="5">MAY</option><option value="6">JUN</option><option value="7">JUL</option><option value="8">AUG</option>
+                                <option value="9">SEP</option><option value="10">OCT</option><option value="11">NOV</option><option value="12">DEC</option>
+                            </select>
+                            <select id="dobYear" required onchange="calculateAge()" class="px-2 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-800">
+                                <option value="">YEAR</option>
+                            </select>
+                        </div>
+                        <p id="ageDisplay" class="text-[10px] font-bold text-indigo-600 mt-1.5">Age: --</p>
+                    </div>
+                </div>
+
+                <!-- Contact & Address Card -->
+                <div class="apple-card rounded-3xl p-4 space-y-3">
+                    <h2 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-location-dot text-indigo-600"></i> Contact & Address
+                    </h2>
+
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Postal Address *</label>
+                        <textarea id="postalAddress" required rows="2" oninput="autoCaps(this)" placeholder="ENTER POSTAL ADDRESS" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-800 resize-none"></textarea>
+                    </div>
+
+                    <div class="flex items-center space-x-2 py-1">
+                        <input type="checkbox" id="sameAddress" onchange="togglePermanentAddress()" class="w-4 h-4 text-slate-900 rounded border-slate-300">
+                        <label for="sameAddress" class="text-[11px] font-bold text-slate-700 cursor-pointer">Permanent address is same as postal address</label>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Permanent Address *</label>
+                        <textarea id="permanentAddress" required rows="2" oninput="autoCaps(this)" placeholder="ENTER PERMANENT ADDRESS" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-800 resize-none"></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">PIN Code (6 Digits) *</label>
+                            <input type="text" id="pinCode" required maxlength="6" pattern="[0-9]{6}" oninput="validateDigits(this, 6)" placeholder="123456" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-800 text-center tracking-widest">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Nationality *</label>
+                            <input type="text" id="nationality" value="INDIAN" readonly class="w-full px-3.5 py-2.5 bg-slate-100 border border-slate-200 rounded-2xl text-xs font-bold text-slate-500 text-center cursor-not-allowed">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Mobile No. (Self - 10 Digits) *</label>
+                        <input type="tel" id="mobileSelf" required maxlength="10" pattern="[0-9]{10}" oninput="validateDigits(this, 10)" placeholder="9876543210" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-800 tracking-widest">
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Mobile No. (Guardian’s - Optional)</label>
+                        <input type="tel" id="mobileGuardian" maxlength="10" pattern="[0-9]{10}" oninput="validateDigits(this, 10)" placeholder="9876543210" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-800 tracking-widest">
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">E-mail Address *</label>
+                        <input type="email" id="email" required placeholder="example@email.com" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-800">
+                    </div>
+                </div>
+
+                <!-- Academic & Photo Card -->
+                <div class="apple-card rounded-3xl p-4 space-y-3">
+                    <h2 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-book text-indigo-600"></i> Academic & Photo
+                    </h2>
+
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Educational Qualification *</label>
+                        <select id="qualification" required class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-800">
+                            <option value="">SELECT QUALIFICATION</option>
+                            <option value="CLASS 8">CLASS 8</option>
+                            <option value="CLASS 10">CLASS 10</option>
+                            <option value="CLASS 11">CLASS 11</option>
+                            <option value="CLASS 12">CLASS 12</option>
+                            <option value="DEGREE">DEGREE</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Category *</label>
+                            <select id="category" required class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-800">
+                                <option value="">SELECT</option>
+                                <option value="GEN">GEN</option>
+                                <option value="ST">ST</option>
+                                <option value="SC">SC</option>
+                                <option value="OBC">OBC</option>
+                                <option value="MIN">MIN</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Religion *</label>
+                            <select id="religion" required class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-800">
+                                <option value="">SELECT</option>
+                                <option value="HINDUISM">HINDUISM</option>
+                                <option value="ISLAM">ISLAM</option>
+                                <option value="CHRISTIANITY">CHRISTIANITY</option>
+                                <option value="SIKHISM">SIKHISM</option>
+                                <option value="BUDDHISM">BUDDHISM</option>
+                                <option value="JAINISM">JAINISM</option>
+                                <option value="OTHER">OTHER</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Attended Any Course in NTSC Before? *</label>
+                        <select id="ntscAttended" required class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-800">
+                            <option value="">SELECT</option>
+                            <option value="YES">YES</option>
+                            <option value="NO">NO</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Passport-Size Photograph / Selfie *</label>
+                        <input type="file" id="photoFile" accept="image/*" capture="user" required onchange="previewImage(event)" class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-2xl file:border-0 file:text-xs file:font-bold file:bg-slate-900 file:text-white cursor-pointer bg-slate-50 border border-slate-200 rounded-2xl p-1">
+                        <div id="imagePreviewContainer" class="mt-2 hidden">
+                            <img id="imgPreview" class="w-16 h-16 rounded-2xl object-cover border border-slate-200 shadow-sm" alt="Preview">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex gap-2">
+                    <button type="button" onclick="backToCourseSelect()" class="w-1/3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3.5 rounded-2xl text-xs uppercase tracking-wider transition-all">
+                        Back
+                    </button>
+                    <button type="submit" class="w-2/3 bg-slate-900 hover:bg-black text-white font-black py-3.5 rounded-2xl text-xs uppercase tracking-wider shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-arrow-right"></i> Next: Verify Details
+                    </button>
+                </div>
+            </form>
+
+            <!-- ================= VIEW 3: VERIFICATION SCREEN ================= -->
+            <div id="verifyView" class="hidden apple-card rounded-3xl p-5 space-y-4 animate-fade-in my-auto">
+                <div class="text-center space-y-1">
+                    <div class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center mx-auto text-lg mb-2">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h2 class="text-sm font-black text-slate-900 uppercase">Identity Verification</h2>
+                    <p class="text-[10px] text-slate-400">Please re-type your Full Name and Father's Name to proceed.</p>
+                </div>
+
+                <div class="space-y-3 pt-2">
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Re-Type Your Full Name *</label>
+                        <input type="text" id="verifyFullName" oninput="autoCaps(this)" placeholder="ENTER YOUR FULL NAME" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-800">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Re-Type Father's Name *</label>
+                        <input type="text" id="verifyFatherName" oninput="autoCaps(this)" placeholder="ENTER FATHER'S NAME" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-800">
+                    </div>
+                </div>
+
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="backToForm()" class="w-1/2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 rounded-2xl text-xs uppercase tracking-wider transition-all">
+                        Back
+                    </button>
+                    <button type="button" onclick="confirmVerification()" class="w-1/2 bg-slate-900 hover:bg-black text-white font-bold py-3 rounded-2xl text-xs uppercase tracking-wider transition-all">
+                        Verify & Review
+                    </button>
+                </div>
+            </div>
+
+            <!-- ================= VIEW 4: REVIEW & EDIT PAGE ================= -->
+            <div id="reviewView" class="hidden apple-card rounded-3xl p-5 space-y-4 animate-fade-in">
+                <div class="text-center space-y-1">
+                    <h2 class="text-sm font-black text-slate-900 uppercase">Review Your Details</h2>
+                    <p class="text-[10px] text-slate-400">You can edit any field below if changes are required before final submission.</p>
+                </div>
+
+                <div id="editableSummaryContainer" class="space-y-3 max-h-[60vh] overflow-y-auto pr-1">
+                    <!-- Dynamically populated editable summary fields -->
+                </div>
+
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="backToVerify()" class="w-1/2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 rounded-2xl text-xs uppercase tracking-wider">
+                        Back
+                    </button>
+                    <button type="button" id="finalSubmitBtn" onclick="submitFinalData()" class="w-1/2 bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 rounded-2xl text-xs uppercase tracking-wider shadow-lg transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i> Submit
+                    </button>
+                </div>
+            </div>
+
+            <!-- ================= VIEW 5: SUCCESS CONFIRMATION SCREEN ================= -->
+            <div id="successView" class="hidden apple-card rounded-3xl p-6 text-center space-y-5 animate-fade-in my-auto">
+                <div class="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-3xl flex items-center justify-center mx-auto text-2xl shadow-inner">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <div class="space-y-1">
+                    <h2 class="text-base font-black text-slate-900 uppercase">Application Submitted!</h2>
+                    <p class="text-[11px] text-slate-500">Your application details and photograph have been successfully recorded in our system.</p>
+                </div>
+                <button type="button" onclick="resetPortal()" class="w-full bg-slate-900 hover:bg-black text-white font-black py-3.5 rounded-2xl text-xs uppercase tracking-wider shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-rotate-right"></i> Submit Another Application
+                </button>
+            </div>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="apple-header rounded-2xl py-2.5 px-4 text-center text-[10px] text-slate-400 shadow-sm">
+            Made by Darpan Sukla
+        </footer>
+
+    </div>
+
+    <!-- SCRIPT LOGIC -->
+    <script>
+        let globalPhotoBase64 = "";
+        let chosenCourse = "";
+
+        window.addEventListener('DOMContentLoaded', () => {
+            let daySelect = document.getElementById('dobDay');
+            for (let i = 1; i <= 31; i++) {
+                let opt = document.createElement('option');
+                opt.value = i;
+                opt.text = i < 10 ? '0' + i : i;
+                daySelect.appendChild(opt);
+            }
+
+            let yearSelect = document.getElementById('dobYear');
+            let currentYear = new Date().getFullYear();
+            for (let i = currentYear; i >= currentYear - 70; i--) {
+                let opt = document.createElement('option');
+                opt.value = i;
+                opt.text = i;
+                yearSelect.appendChild(opt);
+            }
+        });
+
+        function proceedToForm() {
+            chosenCourse = document.getElementById('selectedCourse').value;
+            document.getElementById('courseSelectView').classList.add('hidden');
+            document.getElementById('admissionForm').classList.remove('hidden');
+            document.getElementById('stepIndicator').innerText = "Step 2: Application Form";
+        }
+
+        function backToCourseSelect() {
+            document.getElementById('admissionForm').classList.add('hidden');
+            document.getElementById('courseSelectView').classList.remove('hidden');
+            document.getElementById('stepIndicator').innerText = "Step 1: Choose Course";
+        }
+
+        function autoCaps(input) { input.value = input.value.toUpperCase(); }
+        function validateDigits(input, maxLen) { input.value = input.value.replace(/\D/g, '').slice(0, maxLen); }
+
+        function togglePermanentAddress() {
+            let isChecked = document.getElementById('sameAddress').checked;
+            let postal = document.getElementById('postalAddress').value;
+            let perm = document.getElementById('permanentAddress');
+            if (isChecked) {
+                perm.value = postal;
+                perm.setAttribute('readonly', true);
+                perm.classList.add('bg-slate-100', 'cursor-not-allowed');
+            } else {
+                perm.value = '';
+                perm.removeAttribute('readonly');
+                perm.classList.remove('bg-slate-100', 'cursor-not-allowed');
+            }
+        }
+
+        function calculateAge() {
+            let d = document.getElementById('dobDay').value;
+            let m = document.getElementById('dobMonth').value;
+            let y = document.getElementById('dobYear').value;
+            let display = document.getElementById('ageDisplay');
+            if (d && m && y) {
+                let dob = new Date(y, m - 1, d);
+                let today = new Date();
+                let age = today.getFullYear() - dob.getFullYear();
+                let mDiff = today.getMonth() - dob.getMonth();
+                if (mDiff < 0 || (mDiff === 0 && today.getDate() < dob.getDate())) age--;
+                display.innerText = `Age: ${age} Years Old`;
+            } else {
+                display.innerText = `Age: --`;
+            }
+        }
+
+        function previewImage(event) {
+            let reader = new FileReader();
+            reader.onload = function(){
+                globalPhotoBase64 = reader.result;
+                let output = document.getElementById('imgPreview');
+                output.src = globalPhotoBase64;
+                document.getElementById('imagePreviewContainer').classList.remove('hidden');
+            };
+            reader.readAsDataURL(event.target.files[0]);
+        }
+
+        function goToVerification(event) {
+            event.preventDefault();
+            if (!globalPhotoBase64) {
+                alert("Please upload a passport-size photograph / selfie.");
+                return;
+            }
+            document.getElementById('admissionForm').classList.add('hidden');
+            document.getElementById('verifyView').classList.remove('hidden');
+            document.getElementById('stepIndicator').innerText = "Step 3: Identity Verification";
+        }
+
+        function backToForm() {
+            document.getElementById('verifyView').classList.add('hidden');
+            document.getElementById('admissionForm').classList.remove('hidden');
+            document.getElementById('stepIndicator').innerText = "Step 2: Application Form";
+        }
+
+        function confirmVerification() {
+            let first = document.getElementById('firstName').value.trim();
+            let middle = document.getElementById('middleName').value.trim();
+            let last = document.getElementById('lastName').value.trim();
+            let father = document.getElementById('fatherName').value.trim();
+            
+            let expectedFullName = middle ? `${first} ${middle} ${last}` : `${first} ${last}`;
+            let typedFullName = document.getElementById('verifyFullName').value.trim();
+            let typedFatherName = document.getElementById('verifyFatherName').value.trim();
+
+            if (typedFullName !== expectedFullName || typedFatherName !== father) {
+                alert("Verification Failed! The Full Name or Father's Name you re-typed does not match your form details.");
+                return;
+            }
+
+            buildReviewPage();
+            document.getElementById('verifyView').classList.add('hidden');
+            document.getElementById('reviewView').classList.remove('hidden');
+            document.getElementById('stepIndicator').innerText = "Step 4: Review & Edit Details";
+        }
+
+        function backToVerify() {
+            document.getElementById('reviewView').classList.add('hidden');
+            document.getElementById('verifyView').classList.remove('hidden');
+            document.getElementById('stepIndicator').innerText = "Step 3: Identity Verification";
+        }
+
+        function buildReviewPage() {
+            let container = document.getElementById('editableSummaryContainer');
+            container.innerHTML = `
+                <div>
+                    <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Course Name</label>
+                    <input type="text" id="rev_course" value="${chosenCourse}" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold">
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <div><label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">First Name</label><input type="text" id="rev_first" value="${document.getElementById('firstName').value}" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold"></div>
+                    <div><label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Middle</label><input type="text" id="rev_middle" value="${document.getElementById('middleName').value}" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold"></div>
+                    <div><label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Last Name</label><input type="text" id="rev_last" value="${document.getElementById('lastName').value}" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div><label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Gender</label><input type="text" id="rev_gender" value="${document.getElementById('gender').value}" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold"></div>
+                    <div><label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Marital</label><input type="text" id="rev_marital" value="${document.getElementById('maritalStatus').value}" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold"></div>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Father's Name</label>
+                    <input type="text" id="rev_father" value="${document.getElementById('fatherName').value}" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Mother's Name</label>
+                    <input type="text" id="rev_mother" value="${document.getElementById('motherName').value}" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Mobile (Self)</label>
+                    <input type="text" id="rev_mobile" value="${document.getElementById('mobileSelf').value}" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Email</label>
+                    <input type="text" id="rev_email" value="${document.getElementById('email').value}" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold">
+                </div>
+            `;
+        }
+
+        async function submitFinalData() {
+            let btn = document.getElementById('finalSubmitBtn');
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Submitting...`;
+
+            let payload = {
+                courseName: document.getElementById('rev_course').value,
+                firstName: document.getElementById('rev_first').value,
+                middleName: document.getElementById('rev_middle').value,
+                lastName: document.getElementById('rev_last').value,
+                gender: document.getElementById('rev_gender').value,
+                maritalStatus: document.getElementById('rev_marital').value,
+                fatherName: document.getElementById('rev_father').value,
+                motherName: document.getElementById('rev_mother').value,
+                dob: `${document.getElementById('dobDay').value}/${document.getElementById('dobMonth').value}/${document.getElementById('dobYear').value}`,
+                postalAddress: document.getElementById('postalAddress').value,
+                permanentAddress: document.getElementById('permanentAddress').value,
+                pinCode: document.getElementById('pinCode').value,
+                nationality: document.getElementById('nationality').value,
+                mobileSelf: document.getElementById('rev_mobile').value,
+                mobileGuardian: document.getElementById('mobileGuardian').value,
+                email: document.getElementById('rev_email').value,
+                qualification: document.getElementById('qualification').value,
+                category: document.getElementById('category').value,
+                religion: document.getElementById('religion').value,
+                ntscAttended: document.getElementById('ntscAttended').value,
+                photoBase64: globalPhotoBase64
+            };
+
+            const GOOGLE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzBSawuGZMJq_toEqmaB-PlqIwOew9Ajm44EJusVROGcfPDgF7BjcUOegOI44J6oYAM/exec";
+
+            try {
+                let response = await fetch(GOOGLE_APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    document.getElementById('reviewView').classList.add('hidden');
+                    document.getElementById('successView').classList.remove('hidden');
+                    document.getElementById('stepIndicator').innerText = "Complete";
+                } else {
+                    alert("Submission failed. Please check network.");
+                    btn.disabled = false;
+                    btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Submit`;
+                }
+            } catch (err) {
+                console.error(err);
+                alert("An error occurred during submission.");
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Submit`;
+            }
+        }
+
+        function resetPortal() {
+            // Reset form fields
+            document.getElementById('admissionForm').reset();
+            document.getElementById('verifyFullName').value = '';
+            document.getElementById('verifyFatherName').value = '';
+            
+            // Clear photo state
+            globalPhotoBase64 = "";
+            document.getElementById('imagePreviewContainer').classList.add('hidden');
+            document.getElementById('ageDisplay').innerText = "Age: --";
+
+            // Reset submit button state
+            let btn = document.getElementById('finalSubmitBtn');
+            btn.disabled = false;
+            btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Submit`;
+
+            // Return to course selection view
+            document.getElementById('successView').classList.add('hidden');
+            document.getElementById('courseSelectView').classList.remove('hidden');
+            document.getElementById('stepIndicator').innerText = "Step 1: Choose Course";
+        }
+    </script>
+</body>
+</html>
